@@ -33,29 +33,6 @@ const CATEGORY_DETAILS = {
   }
 };
 
-const PRODUCT_RECOMMENDATIONS = {
-  1: [10, 4, 5],
-  2: [19, 15, 12],
-  3: [11, 8, 10],
-  4: [10, 5, 7],
-  5: [19, 4, 12],
-  6: [10, 18, 11],
-  7: [10, 11, 4],
-  8: [11, 19, 18],
-  9: [10, 12, 7],
-  10: [4, 7, 1],
-  11: [8, 18, 3],
-  12: [5, 2, 9],
-  13: [12, 5, 10],
-  14: [10, 9, 11],
-  15: [12, 19, 5],
-  16: [10, 8, 11],
-  17: [19, 12, 10],
-  18: [11, 10, 8],
-  19: [5, 17, 2],
-  20: [15, 5, 7]
-};
-
 const RAW_PRODUCTS = [
   {
     id: 1,
@@ -281,6 +258,5 @@ const RAW_PRODUCTS = [
 
 export const PRODUCTS = RAW_PRODUCTS.map(product => ({
   ...CATEGORY_DETAILS[product.category],
-  ...product,
-  recommendationIds: PRODUCT_RECOMMENDATIONS[product.id] || []
+  ...product
 }));

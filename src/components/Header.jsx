@@ -1,18 +1,16 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useState } from 'react';
-import { useCart } from '../context/CartContext';
 import { assetPath } from '../utils/assets';
 
 const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/catalog', label: 'Catalog' },
-  { to: '/cart', label: 'Cart', isCart: true },
+  { to: '/cart', label: 'Cart' },
   { to: '/contacts', label: 'Contacts' }
 ];
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { totalCount } = useCart();
 
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -55,7 +53,6 @@ export function Header() {
               end={link.to === '/'}
             >
               {link.label}
-              {link.isCart && <span className="cart-badge">{totalCount}</span>}
             </NavLink>
           ))}
         </nav>

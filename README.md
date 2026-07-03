@@ -12,7 +12,7 @@ Simple frontend project for a patisserie website.
 ## Features
 
 - Product catalog with categories, search, and sorting
-- Product quick view modal
+- Separate product detail pages
 - Favorites saved in localStorage
 - Cart saved in localStorage
 - Responsive layout for desktop and mobile

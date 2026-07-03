@@ -1,34 +1,14 @@
+import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { formatPrice } from '../utils/format';
 import { HeartIcon } from './HeartIcon';
 
-export function ProductCard({ product, isFavorite = false, onQuickView, onToggleFavorite }) {
+export function ProductCard({ product, isFavorite = false, onToggleFavorite }) {
   const { addToCart } = useCart();
-  const isInteractive = Boolean(onQuickView);
-
-  const openQuickView = () => {
-    onQuickView?.(product);
-  };
-
-  const handleCardKeyDown = event => {
-    if (!isInteractive || (event.key !== 'Enter' && event.key !== ' ')) return;
-
-    event.preventDefault();
-    openQuickView();
-  };
-
-  const stopCardClick = event => {
-    event.stopPropagation();
-  };
+  const productLink = `/product/${product.id}`;
 
   return (
-    <article
-      className={`product-card${isInteractive ? ' clickable' : ''}`}
-      role={isInteractive ? 'button' : undefined}
-      tabIndex={isInteractive ? 0 : undefined}
-      onClick={isInteractive ? openQuickView : undefined}
-      onKeyDown={handleCardKeyDown}
-    >
+    <article className="product-card">
       <div className="product-image">
         <img src={product.image} alt={product.name} loading="lazy" referrerPolicy="no-referrer" />
         {product.badge && <span className="product-badge">{product.badge}</span>}
@@ -37,10 +17,7 @@ export function ProductCard({ product, isFavorite = false, onQuickView, onToggle
             className={`favorite-btn${isFavorite ? ' active' : ''}`}
             type="button"
             aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
-            onClick={event => {
-              stopCardClick(event);
-              onToggleFavorite(product.id);
-            }}
+            onClick={() => onToggleFavorite(product.id)}
           >
             <HeartIcon />
           </button>
@@ -59,13 +36,11 @@ export function ProductCard({ product, isFavorite = false, onQuickView, onToggle
         <div className="product-footer">
           <strong>{formatPrice(product.price)}</strong>
           <div className="product-actions">
+            <Link className="btn btn-small btn-secondary" to={productLink}>Details</Link>
             <button
               className="btn btn-small"
               type="button"
-              onClick={event => {
-                stopCardClick(event);
-                addToCart(product.id);
-              }}
+              onClick={() => addToCart(product.id)}
             >
               Add
             </button>

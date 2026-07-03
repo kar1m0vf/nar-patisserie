@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const FAVORITES_KEY = 'narPatisserieFavorites';
 
@@ -24,9 +24,7 @@ export function useFavorites() {
     localStorage.setItem(FAVORITES_KEY, JSON.stringify(favoriteIds));
   }, [favoriteIds]);
 
-  const favoritesSet = useMemo(() => new Set(favoriteIds), [favoriteIds]);
-
-  const toggleFavorite = useCallback(productId => {
+  function toggleFavorite(productId) {
     const id = Number(productId);
     if (!Number.isFinite(id)) return;
 
@@ -35,11 +33,10 @@ export function useFavorites() {
         ? currentIds.filter(currentId => currentId !== id)
         : [...currentIds, id]
     ));
-  }, []);
+  }
 
   return {
     favoriteIds,
-    favoritesSet,
     favoriteCount: favoriteIds.length,
     toggleFavorite
   };

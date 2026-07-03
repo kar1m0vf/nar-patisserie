@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHero } from '../components/PageHero';
 import { useCart } from '../context/CartContext';
@@ -6,7 +6,6 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import { formatPrice } from '../utils/format';
 
 export function Cart() {
-  const formRef = useRef(null);
   const [message, setMessage] = useState({ text: '', type: '' });
   const {
     detailedCart,
@@ -20,7 +19,7 @@ export function Cart() {
   usePageMeta({
     page: 'cart',
     title: 'Nar Patisserie - Shopping Cart',
-    description: 'Nar Patisserie shopping cart: review selected desserts, enter contact details, and add a delivery address.'
+    description: 'Nar Patisserie shopping cart: review selected desserts and place an order.'
   });
 
   const handleOrderSubmit = event => {
@@ -31,25 +30,18 @@ export function Cart() {
       return;
     }
 
-    if (!event.currentTarget.checkValidity()) {
-      setMessage({ text: 'Please fill in the required fields correctly.', type: 'error' });
-      return;
-    }
-
-    const orderNumber = Math.floor(1000 + Math.random() * 9000);
     setMessage({
-      text: `Order #${orderNumber} has been placed. A manager will contact you to confirm it.`,
+      text: 'Order placed. A manager will contact you to confirm it.',
       type: 'success'
     });
 
-    formRef.current?.reset();
     clearCart();
   };
 
   return (
     <main>
       <PageHero eyebrow="Checkout" title="Shopping Cart">
-        Review the selected items, change quantities, and leave your details for order confirmation. After you send the request, we will contact you.
+        Review the selected items, change quantities, and place a simple demo order.
       </PageHero>
 
       <section className="section">
@@ -102,30 +94,13 @@ export function Cart() {
 
           <aside className="order-panel">
             <h2>Order Details</h2>
-            <p className="panel-note">Payment is agreed after confirmation: a manager contacts the customer and checks the details.</p>
 
             <div className="summary-box">
               <div><span>Items</span><strong>{totalCount}</strong></div>
               <div><span>Total</span><strong>{formatPrice(totalPrice)}</strong></div>
             </div>
 
-            <form className="order-form" ref={formRef} onSubmit={handleOrderSubmit} noValidate>
-              <label>
-                <span>Name</span>
-                <input type="text" name="name" placeholder="Your name" required minLength="2" />
-              </label>
-              <label>
-                <span>Phone</span>
-                <input type="tel" name="phone" placeholder="+994 50 000 00 00" required />
-              </label>
-              <label>
-                <span>Delivery Address</span>
-                <input type="text" name="address" placeholder="Baku, district, street" required minLength="5" />
-              </label>
-              <label>
-                <span>Comment</span>
-                <textarea name="comment" rows="4" placeholder="For example: deliver after 18:00" />
-              </label>
+            <form className="order-form" onSubmit={handleOrderSubmit}>
               <button className="btn btn-primary full-width" type="submit">Place Order</button>
               <p className={`form-message${message.type ? ` ${message.type}` : ''}`}>{message.text}</p>
             </form>

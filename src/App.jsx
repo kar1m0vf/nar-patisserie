@@ -5,6 +5,7 @@ import { ScrollTop } from './components/ScrollTop';
 import { CartProvider } from './context/CartContext';
 import { Home } from './pages/Home';
 import { Catalog } from './pages/Catalog';
+import { ProductDetails } from './pages/ProductDetails';
 import { Cart } from './pages/Cart';
 import { Contacts } from './pages/Contacts';
 
@@ -16,9 +17,9 @@ export function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/catalog" element={<Catalog />} />
+          <Route path="/product/:id" element={<ProductDetails />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/contacts" element={<Contacts />} />
-          <Route path="*" element={<Home />} />
         </Routes>
         <ScrollTop />
         <Footer />
