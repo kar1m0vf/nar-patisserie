@@ -1477,8 +1477,9 @@ textarea:focus {
   .catalog-toolbar {
     grid-template-columns: 1fr;
   }
+}
 
-<</* Final hero photo treatment */
+/* Final hero photo treatment */
 .hero-backdrop {
   pointer-events: none;
 }
@@ -1966,8 +1967,22 @@ textarea:focus {
     aspect-ratio: 4 / 3;
   }
 
+  .product-detail-media {
+    min-height: 0;
+  }
+
+  .product-detail-media .product-badge {
+    top: 12px;
+    bottom: auto;
+    left: 12px;
+  }
+
   .product-detail-heading {
     gap: 12px;
+  }
+
+  .product-detail-card {
+    padding: 22px;
   }
 
   .product-detail-heading h2 {
@@ -2003,6 +2018,24 @@ textarea:focus {
     min-width: 0;
     min-height: 48px;
     white-space: nowrap;
+  }
+
+  .product-purchase-panel {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .product-detail-order {
+    display: grid;
+    grid-template-columns: minmax(112px, auto) minmax(0, 1fr);
+  }
+
+  .product-purchase-panel .btn {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 12px;
+    white-space: normal;
   }
 
   .recommendations-section {
