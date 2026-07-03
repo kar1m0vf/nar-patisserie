@@ -1,17 +1,9 @@
 import { useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { PageHero } from '../components/PageHero';
 import { ProductCard } from '../components/ProductCard';
 import { CATEGORIES, PRODUCTS } from '../data/products';
 import { useFavorites } from '../hooks/useFavorites';
-import { usePageMeta } from '../hooks/usePageMeta';
-
-const allowedCategories = new Set(CATEGORIES.map(category => category.id));
-
-function getCategoryFromUrl(searchParams) {
-  const category = searchParams.get('category');
-  return allowedCategories.has(category) ? category : 'all';
-}
 
 function productMatchesSearch(product, query) {
   return [
@@ -54,33 +46,18 @@ function getCatalogProducts(products, category, search, sort, showFavoritesOnly,
   return result;
 }
 
-export function Catalog() {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const category = getCategoryFromUrl(searchParams);
+export function Catalog({ onAddToCart }) {
+  const [category, setCategory] = useState('all');
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState('default');
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const { favoriteIds, favoriteCount, toggleFavorite } = useFavorites();
 
-  usePageMeta({
-    page: 'catalog',
-    title: 'Nar Patisserie - Dessert Catalog',
-    description: 'Nar Patisserie catalog: cakes, pastries, cookies, coffee, and drinks with search, filters, favorites, and cart.'
-  });
-
   const products = getCatalogProducts(PRODUCTS, category, search, sort, showFavoritesOnly, favoriteIds);
-
-  const handleCategoryChange = nextCategory => {
-    if (nextCategory === 'all') {
-      setSearchParams({});
-    } else {
-      setSearchParams({ category: nextCategory });
-    }
-  };
 
   return (
     <main>
-      <PageHero eyebrow="Nar Patisserie Showcase" title="Desserts, Bakes, and Drinks">
+      <PageHero eyebrow="Nar Patisserie Showcase" title="Desserts, Bakes, and Drinks" image="macarons">
         Choose a category, find an item through search, and add it to the cart. The menu includes cakes, pastries, cookies, coffee, and refreshing drinks.
       </PageHero>
 
@@ -123,7 +100,7 @@ export function Catalog() {
                 key={item.id}
                 className={`tab-btn${category === item.id ? ' active' : ''}`}
                 type="button"
-                onClick={() => handleCategoryChange(item.id)}
+                onClick={() => setCategory(item.id)}
               >
                 {item.label}
               </button>
@@ -144,6 +121,7 @@ export function Catalog() {
                 product={product}
                 isFavorite={favoriteIds.includes(product.id)}
                 onToggleFavorite={toggleFavorite}
+                onAddToCart={onAddToCart}
               />
             ))}
           </div>

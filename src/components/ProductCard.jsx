@@ -1,10 +1,13 @@
 import { Link } from 'react-router-dom';
-import { useCart } from '../context/CartContext';
 import { formatPrice } from '../utils/format';
 import { HeartIcon } from './HeartIcon';
 
-export function ProductCard({ product, isFavorite = false, onToggleFavorite }) {
-  const { addToCart } = useCart();
+export function ProductCard({
+  product,
+  isFavorite = false,
+  onToggleFavorite,
+  onAddToCart
+}) {
   const productLink = `/product/${product.id}`;
 
   return (
@@ -37,13 +40,15 @@ export function ProductCard({ product, isFavorite = false, onToggleFavorite }) {
           <strong>{formatPrice(product.price)}</strong>
           <div className="product-actions">
             <Link className="btn btn-small btn-secondary" to={productLink}>Details</Link>
-            <button
-              className="btn btn-small"
-              type="button"
-              onClick={() => addToCart(product.id)}
-            >
-              Add
-            </button>
+            {onAddToCart && (
+              <button
+                className="btn btn-small"
+                type="button"
+                onClick={() => onAddToCart(product.id)}
+              >
+                Add
+              </button>
+            )}
           </div>
         </div>
       </div>

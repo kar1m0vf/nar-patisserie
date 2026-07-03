@@ -1,18 +1,25 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 
 export function ScrollTop() {
   const [isVisible, setIsVisible] = useState(false);
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    const toggleVisibility = () => {
-      setIsVisible(window.scrollY > Math.min(420, window.innerHeight * 0.7));
-    };
+    function toggleVisibility() {
+      setIsVisible(window.scrollY > 420);
+    }
 
     toggleVisibility();
-    window.addEventListener('scroll', toggleVisibility, { passive: true });
+    window.addEventListener('scroll', toggleVisibility);
 
     return () => window.removeEventListener('scroll', toggleVisibility);
   }, []);
+
+  useEffect(() => {
+    setIsVisible(false);
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   const handleClick = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -26,7 +33,7 @@ export function ScrollTop() {
       aria-hidden={!isVisible}
       onClick={handleClick}
     >
-      &uarr;
+      <span aria-hidden="true">&uarr;</span>
     </button>
   );
 }

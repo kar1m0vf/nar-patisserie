@@ -1,28 +1,19 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHero } from '../components/PageHero';
-import { useCart } from '../context/CartContext';
-import { usePageMeta } from '../hooks/usePageMeta';
 import { formatPrice } from '../utils/format';
 
-export function Cart() {
+export function Cart({
+  detailedCart,
+  totalCount,
+  totalPrice,
+  onChangeQuantity,
+  onRemove,
+  onClear
+}) {
   const [message, setMessage] = useState({ text: '', type: '' });
-  const {
-    detailedCart,
-    totalCount,
-    totalPrice,
-    changeCartQuantity,
-    removeFromCart,
-    clearCart
-  } = useCart();
 
-  usePageMeta({
-    page: 'cart',
-    title: 'Nar Patisserie - Shopping Cart',
-    description: 'Nar Patisserie shopping cart: review selected desserts and place an order.'
-  });
-
-  const handleOrderSubmit = event => {
+  function handleOrderSubmit(event) {
     event.preventDefault();
 
     if (detailedCart.length === 0) {
@@ -35,12 +26,12 @@ export function Cart() {
       type: 'success'
     });
 
-    clearCart();
-  };
+    onClear();
+  }
 
   return (
     <main>
-      <PageHero eyebrow="Checkout" title="Shopping Cart">
+      <PageHero eyebrow="Checkout" title="Shopping Cart" image="chocolate-cake">
         Review the selected items, change quantities, and place a simple demo order.
       </PageHero>
 
@@ -49,7 +40,7 @@ export function Cart() {
           <div className="cart-panel">
             <div className="panel-header">
               <h2>Selected Items</h2>
-              <button className="text-button" type="button" onClick={clearCart}>Clear Cart</button>
+              <button className="text-button" type="button" onClick={onClear}>Clear Cart</button>
             </div>
 
             <div className="cart-items">
@@ -67,16 +58,16 @@ export function Cart() {
                   </div>
 
                   <div className="quantity-control" aria-label="Quantity">
-                    <button type="button" onClick={() => changeCartQuantity(item.product.id, 'decrease')}>&minus;</button>
+                    <button type="button" onClick={() => onChangeQuantity(item.product.id, 'decrease')}>&minus;</button>
                     <strong>{item.quantity}</strong>
-                    <button type="button" onClick={() => changeCartQuantity(item.product.id, 'increase')}>+</button>
+                    <button type="button" onClick={() => onChangeQuantity(item.product.id, 'increase')}>+</button>
                   </div>
 
                   <strong className="cart-item-total">
                     {formatPrice(item.product.price * item.quantity)}
                   </strong>
 
-                  <button className="remove-btn" type="button" onClick={() => removeFromCart(item.product.id)}>
+                  <button className="remove-btn" type="button" onClick={() => onRemove(item.product.id)}>
                     Remove
                   </button>
                 </article>

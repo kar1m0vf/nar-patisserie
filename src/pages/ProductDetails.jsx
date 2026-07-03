@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { HeartIcon } from '../components/HeartIcon';
-import { useCart } from '../context/CartContext';
 import { PRODUCTS } from '../data/products';
 import { useFavorites } from '../hooks/useFavorites';
-import { usePageMeta } from '../hooks/usePageMeta';
 import { assetPath } from '../utils/assets';
 import { formatPrice } from '../utils/format';
 
@@ -32,25 +30,16 @@ const SIMPLE_RECOMMENDATIONS = [
   }
 ];
 
-export function ProductDetails() {
+export function ProductDetails({ onAddToCart }) {
   const { id } = useParams();
   const productId = Number(id);
   const product = PRODUCTS.find(item => item.id === productId);
-  const { addToCart } = useCart();
   const { favoriteIds, toggleFavorite } = useFavorites();
   const [quantity, setQuantity] = useState(1);
 
   useEffect(() => {
     setQuantity(1);
   }, [productId]);
-
-  usePageMeta({
-    page: 'product',
-    title: product ? `Nar Patisserie - ${product.name}` : 'Nar Patisserie',
-    description: product
-      ? `${product.name}: ${product.description}`
-      : 'Nar Patisserie product page.'
-  });
 
   if (!product) {
     return null;
@@ -111,7 +100,7 @@ export function ProductDetails() {
                 <strong>{quantity}</strong>
                 <button type="button" onClick={increaseQuantity}>+</button>
               </div>
-              <button className="btn btn-primary" type="button" onClick={() => addToCart(product.id, quantity)}>
+              <button className="btn btn-primary" type="button" onClick={() => onAddToCart(product.id, quantity)}>
                 Add {formatPrice(product.price * quantity)}
               </button>
             </div>
