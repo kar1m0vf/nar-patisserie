@@ -2,6 +2,8 @@
 
 Simple frontend project for a patisserie website.
 
+[Portfolio case study](https://kamilkerimov.com/work/nar-patisserie/)
+
 ## Pages
 
 - Home
